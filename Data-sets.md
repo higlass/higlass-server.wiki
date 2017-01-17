@@ -16,7 +16,7 @@ wget -P ~/data/raw ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE63nnn/GSE63525/suppl
 Aggregate to tiles:
 
 ```
-python scripts/tileBed2DFileByImportance.py ~/data/raw/GSE63525_GM12878_primary+replicate_HiCCUPS_looplist.txt.gz
+python scripts/tileBed2DFileByImportance.py --assembly b37 ~/data/raw/GSE63525_GM12878_primary+replicate_HiCCUPS_looplist.txt.gz
 ```
 
 #### Arrowhead domains list
