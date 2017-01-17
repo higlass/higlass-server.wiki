@@ -1,4 +1,4 @@
-#### HiCCUPS Loops list
+#### HiCCUPS loops list
 
 Example:
 
@@ -14,7 +14,7 @@ wget -P ~/data/raw ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE63nnn/GSE63525/suppl
 
 
 
-#### Arrowhead Domains list
+#### Arrowhead domains list
 
 Example:
 
