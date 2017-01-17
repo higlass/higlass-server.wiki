@@ -4,6 +4,8 @@ Welcome to the higlass-server wiki!
 
 ##### BigWig files
 
+Filetype: 'hitile' or 'bigwig'
+
 In the `clodius` repository:
 
 ```
@@ -13,6 +15,8 @@ python scripts/tile_bigWig.py ~/Downloads/wgEncodeCaltechRnaSeqHuvecR1x75dTh1014
 
 ##### Cooler files
 
+Datatype: 'cooler'
+
 In `cooler` repo:
 
 ```
@@ -21,6 +25,8 @@ python scripts/recursive_agg_onefile.py Rao2014-GM12878-DpnII-allreps-filtered.1
 ```
 
 ##### Gene annotation files
+
+Datatype: 'gene-annotations'
 
 In the `clodius` repo:
 
