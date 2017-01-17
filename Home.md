@@ -25,7 +25,6 @@ python scripts/recursive_agg_onefile.py Rao2014-GM12878-DpnII-allreps-filtered.1
 In the `clodius` repo:
 
 ```
-wget https://s3.amazonaws.com/pkerp/public/geneAnnotationsExonUnions.bed
 python scripts/tileBedFileByImportance.py test/sample_data/geneAnnotationsExonsUnions.short.bed --max-per-tile 60 --importance-column 5 test/sample_data/gene_annotations.short.db
 ```
 
