@@ -19,12 +19,18 @@ curl -F "datafile=@/tmp/GSE63525_GM12878_primary+replicate_Arrowhead_domainlist.
      -F "uid=f" \
     http://localhost:80/tilesets/
 
+wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/gene-annotations-hg19.db
+curl -F "datafile=@/tmp/gene-annotations-hg19.db" \
+     -F "filetype=beddb" \
+     -F "datatype=gene-annotation" \
+     -F "uid=dd" \
+     -F "name=Gene Annotations" \
+     localhost:80/tilesets/
 
 wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/wgEncodeCaltechRnaSeqHuvecR1x75dTh1014IlnaPlusSignalRep2.hitile
 curl -F "datafile=@/tmp/wgEncodeCaltechRnaSeqHuvecR1x75dTh1014IlnaPlusSignalRep2.hitile" -F "filetype=hitile" -F "datatype=vector" -F "uid=bb" http://localhost:80/tilesets/
 
-wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/gene-annotations-hg19.db
-curl -F "datafile=@/tmp/gene-annotations-hg19.db" -F "filetype=beddb" -F"datatype=gene-annotation" -F "uid=dd" -F "name=Gene Annotations" localhost:80/tilesets/
+
 
 wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/Dixon2015-H1_TB-HindIII-allreps-filtered.10kb.multires.cool
 curl -F "datafile=@/tmp/Dixon2015-H1_TB-HindIII-allreps-filtered.10kb.multires.cool" -F "filetype=cooler" -F "datatype=matrix" -F "uid=aa" http://localhost:80/tilesets/
