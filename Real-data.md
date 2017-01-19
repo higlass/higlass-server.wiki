@@ -22,6 +22,8 @@ curl -F "datafile=@/tmp/GSE63525_GM12878_primary+replicate_Arrowhead_domainlist.
      -F"name=Arrowhead domains (Rao et al. 2014, GM12878 primary + replicate)" \
      -F "uid=f" \
     http://localhost:80/tilesets/
+```
+
 
 wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/gene-annotations-hg19.db
 curl -F "datafile=@/tmp/gene-annotations-hg19.db" \
