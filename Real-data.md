@@ -25,14 +25,20 @@ curl -F "datafile=@/tmp/GSE63525_GM12878_primary+replicate_Arrowhead_domainlist.
 ```
 
 ```
-wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/gene-annotations-hg19.db
+curl -X "DELETE" localhost:80/tilesets/dd/
+
+FILE=gene-annotations-hg19.db
+rm /tmp/$FILE
+wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/${FILE}
 curl -F "datafile=@/tmp/gene-annotations-hg19.db" \
      -F "filetype=beddb" \
      -F "datatype=gene-annotation" \
      -F "uid=dd" \
      -F "name=Gene Annotations" \
      localhost:80/tilesets/
+```
 
+```
 wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/wgEncodeCaltechRnaSeqHuvecR1x75dTh1014IlnaPlusSignalRep2.hitile
 curl -F "datafile=@/tmp/wgEncodeCaltechRnaSeqHuvecR1x75dTh1014IlnaPlusSignalRep2.hitile" -F "filetype=hitile" -F "datatype=vector" -F "uid=bb" http://localhost:80/tilesets/
 
