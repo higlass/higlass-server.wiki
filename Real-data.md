@@ -1,12 +1,13 @@
 ```
+curl -X "DELETE" localhost:80/tilesets/i/
 wget -P /tmp/ \
-     https://s3.amazonaws.com/pkerp/public/hg-server/data/GSE63525_GM12878_primary%2Breplicate_HiCCUPS_looplist.txt.gz
+     https://s3.amazonaws.com/pkerp/public/hg-server/data/GSE63525_GM12878_primary%2Breplicate_HiCCUPS_looplist.txt.gz.multires.db
 
-curl -F "datafile=@/tmp/GSE63525_GM12878_primary+replicate_HiCCUPS_looplist.txt.gz" \
+curl -F "datafile=@/tmp/GSE63525_GM12878_primary+replicate_HiCCUPS_looplist.txt.gz.multires.db" \
      -F "filetype=bed2ddb" \
      -F "datatype=hiccups-loops" \
      -F name="HiCCUPs Loops (Rao et al. 2014, GM12878 primary + replicate)" \
-     -F "uid=i" 
+     -F "uid=i" \
     http://localhost:80/tilesets/
 
 wget -P /tmp/ \
