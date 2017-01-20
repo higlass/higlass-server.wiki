@@ -24,13 +24,6 @@ curl -F "datafile=@data/gene_annotations.short.db" \
     -F "name=Gene annotations" \
     -F "coordSystem=hg19"
 
-curl -F "datafile=@data/gene-annotations.db" \
-    -F "filetype=beddb" \
-    -F"datatype=gene-annotation" \
-    -F "name=Gene Annotations" \
-    -F "uid=ee" localhost:${port}/tilesets/ \
-    -F "coordSystem=hg19"
-
 curl -X "DELETE" localhost:${port}/tilesets/f/
 curl -F "datafile=@data/arrowhead_domains_short.txt.multires.db" \
     -F "filetype=bed2ddb" \
