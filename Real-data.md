@@ -1,3 +1,6 @@
+#### HiCCUPs (Rao et al. 2014, GSE63525_GM12878_primary+replicate)
+
+
 ```
 curl -X "DELETE" localhost:80/tilesets/i/
 
@@ -12,6 +15,8 @@ curl -F "datafile=@/tmp/GSE63525_GM12878_primary+replicate_HiCCUPS_looplist.txt.
      -F "coordSystem=hg19" \
     http://localhost:80/tilesets/
 ```
+
+#### Arrowhead Domains (Rao et al. 2014, GSE63525_GM12878_primary+replicate)
 
 ```
 wget -P /tmp/ \
