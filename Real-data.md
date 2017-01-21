@@ -9,6 +9,7 @@ curl -F "datafile=@/tmp/GSE63525_GM12878_primary+replicate_HiCCUPS_looplist.txt.
      -F "datatype=hiccups-loops" \
      -F name="HiCCUPs Loops (Rao et al. 2014, GM12878 primary + replicate)" \
      -F "uid=i" \
+     -F "coordSystem=hg19" \
     http://localhost:80/tilesets/
 ```
 
@@ -21,6 +22,7 @@ curl -F "datafile=@/tmp/GSE63525_GM12878_primary+replicate_Arrowhead_domainlist.
      -F "datatype=arrowhead-domains" \
      -F"name=Arrowhead domains (Rao et al. 2014, GM12878 primary + replicate)" \
      -F "uid=f" \
+     -F "coordSystem=hg19" \
     http://localhost:80/tilesets/
 ```
 
@@ -35,20 +37,37 @@ curl -F "datafile=@/tmp/gene-annotations-hg19.db" \
      -F "datatype=gene-annotation" \
      -F "uid=dd" \
      -F "name=Gene Annotations" \
+     -F "coordSystem=hg19" \
      localhost:80/tilesets/
 ```
 
 ```
 wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/wgEncodeCaltechRnaSeqHuvecR1x75dTh1014IlnaPlusSignalRep2.hitile
-curl -F "datafile=@/tmp/wgEncodeCaltechRnaSeqHuvecR1x75dTh1014IlnaPlusSignalRep2.hitile" -F "filetype=hitile" -F "datatype=vector" -F "uid=bb" http://localhost:80/tilesets/
+curl -F "datafile=@/tmp/wgEncodeCaltechRnaSeqHuvecR1x75dTh1014IlnaPlusSignalRep2.hitile" \
+    -F "filetype=hitile" \
+    -F "datatype=vector" \
+    -F "uid=bb" \
+    -F "coordSystem=hg19" \
+    http://localhost:80/tilesets/
 
 
 
 wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/Dixon2015-H1_TB-HindIII-allreps-filtered.10kb.multires.cool
-curl -F "datafile=@/tmp/Dixon2015-H1_TB-HindIII-allreps-filtered.10kb.multires.cool" -F "filetype=cooler" -F "datatype=matrix" -F "uid=aa" http://localhost:80/tilesets/
+curl -F "datafile=@/tmp/Dixon2015-H1_TB-HindIII-allreps-filtered.10kb.multires.cool" \
+    -F "filetype=cooler" \
+    -F "datatype=matrix" \
+    -F "uid=aa" \
+    -F "coordSystem=hg19" \
+    http://localhost:80/tilesets/
+```
 
+```
 wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/Dixon2015-H1_NP-HindIII-allreps-filtered.10kb.multires.cool
-curl -F "datafile=@/tmp/Dixon2015-H1_NP-HindIII-allreps-filtered.10kb.multires.cool" -F "filetype=cooler" -F "datatype=matrix" http://localhost:80/tilesets/
+curl -F "datafile=@/tmp/Dixon2015-H1_NP-HindIII-allreps-filtered.10kb.multires.cool" \
+    -F "filetype=cooler" \
+    -F "datatype=matrix" \
+    -F "coordSystem=hg19" \
+    http://localhost:80/tilesets/
 
 wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/Dixon2015-H1_MS-HindIII-allreps-filtered.10kb.multires.cool
 curl -F "datafile=@/tmp/Dixon2015-H1_MS-HindIII-allreps-filtered.10kb.multires.cool" -F "filetype=cooler" -F "datatype=matrix" http://localhost:80/tilesets/
