@@ -1,3 +1,21 @@
+#### Gene annotations
+
+```
+curl -X "DELETE" localhost:80/tilesets/dd/
+
+FILE=gene-annotations-hg19.db
+rm /tmp/$FILE
+wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/${FILE}
+curl -F "datafile=@/tmp/gene-annotations-hg19.db" \
+     -F "filetype=beddb" \
+     -F "datatype=gene-annotation" \
+     -F "uid=dd" \
+     -F "name=Gene Annotations" \
+     -F "coordSystem=hg19" \
+     localhost:80/tilesets/
+```
+
+
 #### HiCCUPs (Rao et al. 2014, GSE63525_GM12878_primary+replicate)
 
 
@@ -29,21 +47,6 @@ curl -F "datafile=@/tmp/GSE63525_GM12878_primary+replicate_Arrowhead_domainlist.
      -F "uid=f" \
      -F "coordSystem=hg19" \
     http://localhost:80/tilesets/
-```
-
-```
-curl -X "DELETE" localhost:80/tilesets/dd/
-
-FILE=gene-annotations-hg19.db
-rm /tmp/$FILE
-wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/${FILE}
-curl -F "datafile=@/tmp/gene-annotations-hg19.db" \
-     -F "filetype=beddb" \
-     -F "datatype=gene-annotation" \
-     -F "uid=dd" \
-     -F "name=Gene Annotations" \
-     -F "coordSystem=hg19" \
-     localhost:80/tilesets/
 ```
 
 ```
