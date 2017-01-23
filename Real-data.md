@@ -50,6 +50,23 @@ curl -F "datafile=@/tmp/GSE63525_GM12878_primary+replicate_Arrowhead_domainlist.
     http://localhost:80/tilesets/
 ```
 
+#### ENCODE CTCF 
+
+```
+curl -X "DELETE" localhost:80/tilesets/a1/
+
+wget -P /tmp/ \
+    https://s3.amazonaws.com/pkerp/public/hg-server/data/wgEncodeSydhTfbsGm12878Ctcfsc15914c20StdSig.hitile
+
+curl -F "datafile=@/tmp/wgEncodeSydhTfbsGm12878Ctcfsc15914c20StdSig.hitile" \
+    -F "filetype=hitile" \
+    -F "datatype=vector" \
+    -F "uid=a1" \
+    -F "coordSystem=hg19" \
+    -F "name=CTCF GM12878 Std Sig" \
+    http://localhost:80/tilesets/
+```
+
 ```
 wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/wgEncodeCaltechRnaSeqHuvecR1x75dTh1014IlnaPlusSignalRep2.hitile
 curl -F "datafile=@/tmp/wgEncodeCaltechRnaSeqHuvecR1x75dTh1014IlnaPlusSignalRep2.hitile" \
@@ -58,6 +75,7 @@ curl -F "datafile=@/tmp/wgEncodeCaltechRnaSeqHuvecR1x75dTh1014IlnaPlusSignalRep2
     -F "uid=bb" \
     -F "coordSystem=hg19" \
     http://localhost:80/tilesets/
+```
 
 
 
