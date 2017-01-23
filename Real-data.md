@@ -1,17 +1,18 @@
 #### Gene annotations
 
 ```
+ASSEMBLY=hg19
 curl -X "DELETE" localhost:80/tilesets/dd/
 
-FILE=gene-annotations-hg19.db
+FILE=gene-annotations-${ASSEMBLY}.db
 rm /tmp/$FILE
 wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/${FILE}
-curl -F "datafile=@/tmp/gene-annotations-hg19.db" \
+curl -F "datafile=@/tmp/gene-annotations-${ASSEMBLY}.db" \
      -F "filetype=beddb" \
      -F "datatype=gene-annotation" \
      -F "uid=dd" \
      -F "name=Gene Annotations" \
-     -F "coordSystem=hg19" \
+     -F "coordSystem=${ASSEMBLY}" \
      localhost:80/tilesets/
 ```
 
