@@ -6,7 +6,7 @@ curl -X "DELETE" localhost:80/tilesets/dd/
 
 FILE=gene-annotations-${ASSEMBLY}.db
 rm /tmp/$FILE
-wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/${FILE}
+wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/${FILE}
 curl -F "datafile=@/tmp/gene-annotations-${ASSEMBLY}.db" \
      -F "filetype=beddb" \
      -F "datatype=gene-annotation" \
@@ -23,7 +23,7 @@ curl -F "datafile=@/tmp/gene-annotations-${ASSEMBLY}.db" \
 ```
 curl -X "DELETE" localhost:80/tilesets/i/
 
-wget -P /tmp/ \
+wget -N -P /tmp/ \
      https://s3.amazonaws.com/pkerp/public/hg-server/data/GSE63525_GM12878_primary%2Breplicate_HiCCUPS_looplist.txt.gz.multires.db
 
 curl -F "datafile=@/tmp/GSE63525_GM12878_primary+replicate_HiCCUPS_looplist.txt.gz.multires.db" \
@@ -38,7 +38,7 @@ curl -F "datafile=@/tmp/GSE63525_GM12878_primary+replicate_HiCCUPS_looplist.txt.
 #### Arrowhead Domains (Rao et al. 2014, GSE63525_GM12878_primary+replicate)
 
 ```
-wget -P /tmp/ \
+wget -N -P /tmp/ \
      https://s3.amazonaws.com/pkerp/public/hg-server/data/GSE63525_GM12878_primary%2Breplicate_Arrowhead_domainlist.txt.gz.multires.db
 
 curl -F "datafile=@/tmp/GSE63525_GM12878_primary+replicate_Arrowhead_domainlist.txt.gz.multires.db" \
@@ -55,7 +55,7 @@ curl -F "datafile=@/tmp/GSE63525_GM12878_primary+replicate_Arrowhead_domainlist.
 ```
 curl -X "DELETE" localhost:80/tilesets/a1/
 
-wget -P /tmp/ \
+wget -N -P /tmp/ \
     https://s3.amazonaws.com/pkerp/public/hg-server/data/wgEncodeSydhTfbsGm12878Ctcfsc15914c20StdSig.hitile
 
 curl -F "datafile=@/tmp/wgEncodeSydhTfbsGm12878Ctcfsc15914c20StdSig.hitile" \
@@ -72,7 +72,7 @@ curl -F "datafile=@/tmp/wgEncodeSydhTfbsGm12878Ctcfsc15914c20StdSig.hitile" \
 ```
 curl -X "DELETE" localhost:80/tilesets/bb/
 
-wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/wgEncodeCaltechRnaSeqHuvecR1x75dTh1014IlnaPlusSignalRep2.hitile
+wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/wgEncodeCaltechRnaSeqHuvecR1x75dTh1014IlnaPlusSignalRep2.hitile
 curl -F "datafile=@/tmp/wgEncodeCaltechRnaSeqHuvecR1x75dTh1014IlnaPlusSignalRep2.hitile" \
     -F "filetype=hitile" \
     -F "datatype=vector" \
@@ -83,7 +83,7 @@ curl -F "datafile=@/tmp/wgEncodeCaltechRnaSeqHuvecR1x75dTh1014IlnaPlusSignalRep2
 
 
 ```
-wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/Dixon2015-H1_TB-HindIII-allreps-filtered.10kb.multires.cool
+wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/Dixon2015-H1_TB-HindIII-allreps-filtered.10kb.multires.cool
 curl -F "datafile=@/tmp/Dixon2015-H1_TB-HindIII-allreps-filtered.10kb.multires.cool" \
     -F "filetype=cooler" \
     -F "datatype=matrix" \
@@ -93,41 +93,41 @@ curl -F "datafile=@/tmp/Dixon2015-H1_TB-HindIII-allreps-filtered.10kb.multires.c
 ```
 
 ```
-wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/Dixon2015-H1_NP-HindIII-allreps-filtered.10kb.multires.cool
+wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/Dixon2015-H1_NP-HindIII-allreps-filtered.10kb.multires.cool
 curl -F "datafile=@/tmp/Dixon2015-H1_NP-HindIII-allreps-filtered.10kb.multires.cool" \
     -F "filetype=cooler" \
     -F "datatype=matrix" \
     -F "coordSystem=hg19" \
     http://localhost:80/tilesets/
 
-wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/Dixon2015-H1_MS-HindIII-allreps-filtered.10kb.multires.cool
+wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/Dixon2015-H1_MS-HindIII-allreps-filtered.10kb.multires.cool
 curl -F "datafile=@/tmp/Dixon2015-H1_MS-HindIII-allreps-filtered.10kb.multires.cool" -F "filetype=cooler" -F "datatype=matrix" http://localhost:80/tilesets/
 
-wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/Rao2014-GM12878-MboI-allreps-filtered.10kb.multires.cool
+wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/Rao2014-GM12878-MboI-allreps-filtered.10kb.multires.cool
 curl -F "datafile=@/tmp/Rao2014-GM12878-MboI-allreps-filtered.10kb.multires.cool" -F "filetype=cooler" -F "datatype=matrix" http://localhost:80/tilesets/
 
-wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/Rao2014-HMEC-MboI-allreps-filtered.10kb.multires.cool
+wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/Rao2014-HMEC-MboI-allreps-filtered.10kb.multires.cool
 curl -F "datafile=@/tmp/Rao2014-HMEC-MboI-allreps-filtered.10kb.multires.cool" -F "filetype=cooler" -F "datatype=matrix"  http://localhost:80/tilesets/
 
-wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/Rao2014-HUVEC-MboI-allreps-filtered.10kb.multires.cool
+wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/Rao2014-HUVEC-MboI-allreps-filtered.10kb.multires.cool
 curl -F "datafile=@/tmp/Rao2014-HUVEC-MboI-allreps-filtered.10kb.multires.cool" -F "filetype=cooler" -F "datatype=matrix" http://localhost:80/tilesets/
 
-wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/Rao2014-IMR90-MboI-allreps-filtered.10kb.multires.cool
+wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/Rao2014-IMR90-MboI-allreps-filtered.10kb.multires.cool
 curl -F "datafile=@/tmp/Rao2014-IMR90-MboI-allreps-filtered.10kb.multires.cool" -F "filetype=cooler" -F "datatype=matrix" http://localhost:80/tilesets/
 
-wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/Rao2014-K562-MboI-allreps-filtered.10kb.multires.cool
+wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/Rao2014-K562-MboI-allreps-filtered.10kb.multires.cool
 curl -F "datafile=@/tmp/Rao2014-K562-MboI-allreps-filtered.10kb.multires.cool" -F "filetype=cooler" -F "datatype=matrix" http://localhost:80/tilesets/
 
-wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/wgEncodeSydhTfbsGm12878InputStdSig.hitile
+wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/wgEncodeSydhTfbsGm12878InputStdSig.hitile
 curl -F "datafile=@/tmp/wgEncodeSydhTfbsGm12878InputStdSig.hitile" -F "filetype=hitile" -F "datatype=vector" http://localhost:80/tilesets/
 
-wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/wgEncodeSydhTfbsGm12878Pol2s2IggmusSig.hitile
+wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/wgEncodeSydhTfbsGm12878Pol2s2IggmusSig.hitile
 curl -F "datafile=@/tmp/wgEncodeSydhTfbsGm12878Pol2s2IggmusSig.hitile" -F "filetype=hitile" -F "datatype=vector" http://localhost:80/tilesets/
 
-wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/wgEncodeSydhTfbsGm12878Smc3ab9263IggmusSig.hitile
+wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/wgEncodeSydhTfbsGm12878Smc3ab9263IggmusSig.hitile
 curl -F "datafile=@/tmp/wgEncodeSydhTfbsGm12878Smc3ab9263IggmusSig.hitile" -F "filetype=hitile" -F "datatype=vector" http://localhost:80/tilesets/
 
-wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/wgEncodeSydhTfbsGm12878Rad21IggrabSig.hitile
+wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/wgEncodeSydhTfbsGm12878Rad21IggrabSig.hitile
 curl -F "datafile=@/tmp/wgEncodeSydhTfbsGm12878Rad21IggrabSig.hitile" -F "filetype=hitile" -F "datatype=vector" http://localhost:80/tilesets/
 
 ```
