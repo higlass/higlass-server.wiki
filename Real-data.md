@@ -67,7 +67,11 @@ curl -F "datafile=@/tmp/wgEncodeSydhTfbsGm12878Ctcfsc15914c20StdSig.hitile" \
     http://localhost:80/tilesets/
 ```
 
+#### Caltech RNASeq
+
 ```
+curl -X "DELETE" localhost:80/tilesets/bb/
+
 wget -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/wgEncodeCaltechRnaSeqHuvecR1x75dTh1014IlnaPlusSignalRep2.hitile
 curl -F "datafile=@/tmp/wgEncodeCaltechRnaSeqHuvecR1x75dTh1014IlnaPlusSignalRep2.hitile" \
     -F "filetype=hitile" \
