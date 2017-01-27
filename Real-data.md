@@ -93,12 +93,26 @@ curl -F "datafile=@/tmp/Dixon2015-H1_TB-HindIII-allreps-filtered.10kb.multires.c
 ```
 
 ```
-wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/Dixon2015-H1_NP-HindIII-allreps-filtered.10kb.multires.cool
-curl -F "datafile=@/tmp/Dixon2015-H1_NP-HindIII-allreps-filtered.10kb.multires.cool" \
+wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/Dixon2015-H1_TB-HindIII-allreps-filtered.10kb.multires.cool
+curl -F "datafile=@/tmp/Dixon2015-H1_TB-HindIII-allreps-filtered.10kb.multires.cool" \
+    -F "filetype=cooler" \
+    -F "datatype=matrix" \
+    -F "uid=aa" \
+    -F "coordSystem=hg19" \
+    http://localhost:80/tilesets/
+```
+
+Dixon2012-H1hESC-HindII 1Kb
+
+```
+wget -N -P /tmp/ \
+https://s3.amazonaws.com/pkerp/public/hg-server/data/Dixon2012-H1hESC-HindIII-allreps-filtered.1kb.multires.cool
+
+curl -F "datafile=@/tmp/Dixon2012-H1hESC-HindIII-allreps-filtered.1kb.multires.cool" \
     -F "filetype=cooler" \
     -F "datatype=matrix" \
     -F "coordSystem=hg19" \
-    http://localhost:80/tilesets/
+    http://localhost:80/api/v1/tilesets/
 ```
 
 ```
