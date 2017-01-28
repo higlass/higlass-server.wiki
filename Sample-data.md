@@ -43,10 +43,12 @@ port=8000
 FILE=gene_annotations.short.db
 rm /tmp/$FILE
 wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/${FILE}
+curl -X "DELETE" localhost:${port}/api/v1/tilesets/dd/
+
 
 curl -F "datafile=@/tmp/${FILE}" \
     -F "filetype=beddb" \
-    -F "datatype=vector" \
+    -F "datatype=gene-annotation" \
     -F "uid=dd"  \
     -F "name=Gene annotations" \
     -F "coordSystem=hg19" \
