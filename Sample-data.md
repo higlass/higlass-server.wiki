@@ -2,8 +2,9 @@
 port=8000
 
 FILE=dixon2012-h1hesc-hindiii-allreps-filtered.1000kb.multires.cool
-rm /tmp/$FILE
+mv /tmp/$FILE data/
 wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/${FILE}
+curl -X "DELETE" localhost:${port}/api/v1/tilesets/aa/
 
 curl -F "datafile=@/tmp/${FILE}" \
     -F "filetype=cooler" \
@@ -15,8 +16,9 @@ curl -F "datafile=@/tmp/${FILE}" \
 port=8000
 
 FILE=Dixon2012-J1-NcoI-R1-filtered.1000kb.multires.cool
-rm /tmp/$FILE
+mv /tmp/$FILE data/
 wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/${FILE}
+curl -X "DELETE" localhost:${port}/api/v1/tilesets/ma/
 
 curl -F "datafile=@/tmp/${FILE}" \
     -F "filetype=cooler" \
@@ -28,8 +30,9 @@ curl -F "datafile=@/tmp/${FILE}" \
 port=8000
 
 FILE=wgEncodeCaltechRnaSeqHuvecR1x75dTh1014IlnaPlusSignalRep2.hitile
-rm /tmp/$FILE
+mv /tmp/$FILE data/
 wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/${FILE}
+curl -X "DELETE" localhost:${port}/api/v1/tilesets/bb/
 
 curl -F "datafile=@/tmp/${FILE}" \
     -F "filetype=hitile" \
@@ -41,10 +44,9 @@ curl -F "datafile=@/tmp/${FILE}" \
 port=8000
 
 FILE=gene_annotations.short.db
-rm /tmp/$FILE
+mv /tmp/$FILE data/
 wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/${FILE}
 curl -X "DELETE" localhost:${port}/api/v1/tilesets/dd/
-
 
 curl -F "datafile=@/tmp/${FILE}" \
     -F "filetype=beddb" \
@@ -57,7 +59,7 @@ curl -F "datafile=@/tmp/${FILE}" \
 port=8000
 
 FILE=arrowhead_domains_short.txt.multires.db
-rm /tmp/$FILE
+mv /tmp/$FILE data/
 wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/${FILE}
 
 curl -X "DELETE" localhost:${port}/api/v1/tilesets/f/
@@ -73,7 +75,7 @@ curl -F "datafile=@/tmp/${FILE}" \
 port=8000
 
 FILE=hiccups_loops_short.txt.multires.db
-rm /tmp/$FILE
+mv /tmp/$FILE data/
 wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/${FILE}
 
 curl -X "DELETE" localhost:${port}/api/v1/tilesets/i/
