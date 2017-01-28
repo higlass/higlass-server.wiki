@@ -1,12 +1,17 @@
 ```
 port=8000
 
+FILE=Dixon2012-J1-NcoI-R1-filtered.100kb.multires.cool
+wget -N -P data/ https://s3.amazonaws.com/pkerp/public/${FILE}
+
+FILE=cnv_short.hibed
+wget -N -P data/ https://s3.amazonaws.com/pkerp/public/${FILE}
+
 FILE=dixon2012-h1hesc-hindiii-allreps-filtered.1000kb.multires.cool
-mv /tmp/$FILE data/
-wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/${FILE}
+wget -N -P data/ https://s3.amazonaws.com/pkerp/public/${FILE}
 curl -X "DELETE" localhost:${port}/api/v1/tilesets/aa/
 
-curl -F "datafile=@/tmp/${FILE}" \
+curl -F "datafile=@data/${FILE}" \
     -F "filetype=cooler" \
     -F "datatype=matrix" \
     -F "uid=aa"  \
