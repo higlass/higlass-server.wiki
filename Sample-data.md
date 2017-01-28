@@ -1,42 +1,87 @@
 ```
 port=8000
-curl -F "datafile=@data/dixon2012-h1hesc-hindiii-allreps-filtered.1000kb.multires.cool" \
+
+FILE=dixon2012-h1hesc-hindiii-allreps-filtered.1000kb.multires.cool
+rm /tmp/$FILE
+wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/${FILE}
+
+curl -F "datafile=@/tmp/${FILE}" \
     -F "filetype=cooler" \
     -F "datatype=matrix" \
-    -F "uid=aa" http://localhost:${port}/tilesets/ \
-    -F "coordSystem=hg19"
+    -F "uid=aa"  \
+    -F "coordSystem=hg19" \
+    http://localhost:${port}/api/v1/tilesets/
 
-curl -F "datafile=@data/Dixon2012-J1-NcoI-R1-filtered.1000kb.multires.cool" \
+port=8000
+
+FILE=Dixon2012-J1-NcoI-R1-filtered.1000kb.multires.cool
+rm /tmp/$FILE
+wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/${FILE}
+
+curl -F "datafile=@/tmp/${FILE}" \
     -F "filetype=cooler" \
     -F "datatype=matrix" \
-    -F "uid=ma" http://localhost:${port}/tilesets/ \
-    -F "coordSystem=hg19"
+    -F "uid=ma"  \
+    -F "coordSystem=mm9" \
+    http://localhost:${port}/api/v1/tilesets/
 
-curl -F "datafile=@data/wgEncodeCaltechRnaSeqHuvecR1x75dTh1014IlnaPlusSignalRep2.hitile" \
+port=8000
+
+FILE=wgEncodeCaltechRnaSeqHuvecR1x75dTh1014IlnaPlusSignalRep2.hitile
+rm /tmp/$FILE
+wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/${FILE}
+
+curl -F "datafile=@/tmp/${FILE}" \
     -F "filetype=hitile" \
     -F "datatype=vector" \
-    -F "uid=bb" http://localhost:${port}/tilesets/ \
-    -F "coordSystem=hg19"
+    -F "uid=bb"  \
+    -F "coordSystem=hg19" \
+    http://localhost:${port}/api/v1/tilesets/
 
-curl -F "datafile=@data/gene_annotations.short.db" \
-    -F "filetype=beddb" -F"datatype=gene-annotation" \
-    -F "uid=dd" localhost:${port}/tilesets/ \
+port=8000
+
+FILE=gene_annotations.short.db
+rm /tmp/$FILE
+wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/${FILE}
+
+curl -F "datafile=@/tmp/${FILE}" \
+    -F "filetype=beddb" \
+    -F "datatype=vector" \
+    -F "uid=dd"  \
     -F "name=Gene annotations" \
-    -F "coordSystem=hg19"
+    -F "coordSystem=hg19" \
+    http://localhost:${port}/api/v1/tilesets/
 
-curl -X "DELETE" localhost:${port}/tilesets/f/
-curl -F "datafile=@data/arrowhead_domains_short.txt.multires.db" \
+port=8000
+
+FILE=arrowhead_domains_short.txt.multires.db
+rm /tmp/$FILE
+wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/${FILE}
+
+curl -X "DELETE" localhost:${port}/api/v1/tilesets/f/
+
+curl -F "datafile=@/tmp/${FILE}" \
     -F "filetype=bed2ddb" \
-    -F"datatype=arrowhead-domains" \
+    -F "datatype=arrowhead-domains" \
+    -F "uid=f"  \
     -F "name=Arrowhead domains" \
-    -F "uid=f" localhost:${port}/tilesets/ \
-    -F "coordSystem=hg19"
+    -F "coordSystem=hg19" \
+    http://localhost:${port}/api/v1/tilesets/
 
-curl -X "DELETE" localhost:${port}/tilesets/i/
-curl -F "datafile=@data/hiccups_loops_short.txt.multires.db" \
+port=8000
+
+FILE=hiccups_loops_short.txt.multires.db
+rm /tmp/$FILE
+wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/${FILE}
+
+curl -X "DELETE" localhost:${port}/api/v1/tilesets/i/
+
+curl -F "datafile=@/tmp/${FILE}" \
     -F "filetype=bed2ddb" \
-    -F"datatype=hiccups-loops" \
+    -F "datatype=hiccups-loops" \
+    -F "uid=i"  \
+    -F "name=Arrowhead domains" \
     -F "name=HiCCUPS loops" \
-    -F "uid=i" localhost:${port}/tilesets/ \
-    -F "coordSystem=hg19"
+    -F "coordSystem=hg19" \
+    http://localhost:${port}/api/v1/tilesets/
 ```
