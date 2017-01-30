@@ -2,7 +2,10 @@
 
 **Many**
 ```
-aws s3 sync s3://pkerp/public/hg-server/data/hg19 /data/tmp --exclude '*' --include '*multires.cool'
+aws s3 sync s3://pkerp/public/hg-server/data/hg19 \
+    /data/tmp \
+    --exclude '*' \
+    --include '*multires.cool'
 
 for file in $(ls /data/tmp \
    | grep multires.cool \
