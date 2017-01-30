@@ -2,16 +2,14 @@
 
 **Many**
 ```
-aws s3 sync s3://pkerp/public/hg-server/data/hg19 /tmp --exclude '*' --include '*multires.cool'
+aws s3 sync s3://pkerp/public/hg-server/data/hg19 /data/tmp --exclude '*' --include '*multires.cool'
 
-for file in $(aws s3 ls s3://pkerp/public/hg-server/data/hg19 \
+for file in $(ls /data/tmp \
    | grep multires.cool \
    | awk '{print $4}' \
    | xargs echo); do
-   wget -N -P /tmp/ \
-       https://s3.amazonaws.com/pkerp/public/hg-server/data/${file};
 
-   curl -F "datafile=@/tmp/${file}" \
+   curl -F "datafile=@/data/tmp/${file}" \
     -F "filetype=cooler" \
     -F "datatype=matrix" \
     -F "coordSystem=hg19" \
