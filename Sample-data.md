@@ -20,8 +20,6 @@ curl -F "datafile=@data/${FILE}" \
     -F "coordSystem=hg19" \
     http://localhost:${port}/api/v1/tilesets/
 
-
-
 port=8000
 
 FILE=wgEncodeCaltechRnaSeqHuvecR1x75dTh1014IlnaPlusSignalRep2.hitile
