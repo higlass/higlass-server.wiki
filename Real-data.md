@@ -115,6 +115,22 @@ curl -F "datafile=@/tmp/Dixon2012-H1hESC-HindIII-allreps-filtered.1kb.multires.c
     http://localhost:80/api/v1/tilesets/
 ```
 
+Many
+
+```
+aws s3 ls s3://pkerp/public/hg-server/data/ | grep multires.cool | awk '{print $4}' | xargs echo
+
+wget -N -P /tmp/ \
+https://s3.amazonaws.com/pkerp/public/hg-server/data/Dixon2012-H1hESC-HindIII-allreps-filtered.1kb.multires.cool
+
+curl -F "datafile=@/tmp/Dixon2012-H1hESC-HindIII-allreps-filtered.1kb.multires.cool" \
+    -F "filetype=cooler" \
+    -F "datatype=matrix" \
+    -F "coordSystem=hg19" \
+    http://localhost:80/api/v1/tilesets/
+
+```
+
 ```
 
 wget -N -P /tmp/ https://s3.amazonaws.com/pkerp/public/hg-server/data/Rao2014-GM12878-MboI-allreps-filtered.10kb.multires.cool
