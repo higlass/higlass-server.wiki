@@ -1,5 +1,23 @@
 #### Gene annotations
 
+**Many**
+
+```
+for file in $(aws s3 ls s3://pkerp/public/hg-server/data/ \
+   | grep multires.cool \
+   | awk '{print $4}' \
+   | xargs echo); do
+   wget -N -P /tmp/ \
+       https://s3.amazonaws.com/pkerp/public/hg-server/data/${file};
+
+   curl -F "datafile=@/tmp/${file}"
+    -F "filetype=cooler" \
+    -F "datatype=matrix" \
+    -F "coordSystem=hg19" \
+    http://localhost:80/api/v1/tilesets/
+done;
+```
+
 ```
 ASSEMBLY=hg19
 curl -X "DELETE" localhost:80/tilesets/dd/
@@ -113,24 +131,6 @@ curl -F "datafile=@/tmp/Dixon2012-H1hESC-HindIII-allreps-filtered.1kb.multires.c
     -F "datatype=matrix" \
     -F "coordSystem=hg19" \
     http://localhost:80/api/v1/tilesets/
-```
-
-Many
-
-```
-for file in $(aws s3 ls s3://pkerp/public/hg-server/data/ \
-   | grep multires.cool \
-   | awk '{print $4}' \
-   | xargs echo); do
-   wget -N -P /tmp/ \
-       https://s3.amazonaws.com/pkerp/public/hg-server/data/${file};
-
-   curl -F "datafile=@/tmp/${file}"
-    -F "filetype=cooler" \
-    -F "datatype=matrix" \
-    -F "coordSystem=hg19" \
-    http://localhost:80/api/v1/tilesets/
-done;
 ```
 
 wget -N -P /tmp/ \
