@@ -18,7 +18,7 @@ for file in $(aws s3 ls s3://pkerp/public/hg-server/data/ \
 done;
 ```
 
-** Gene annotations **
+**Gene annotations**
 
 ```
 ASSEMBLY=hg19
