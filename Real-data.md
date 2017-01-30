@@ -2,11 +2,9 @@
 
 **Many**
 ```
-aws s3 sync s3://pkerp/public/hg-server/data/hg19 ~/hg19 --exclude '*' --include '*multires.cool'
-```
+aws s3 sync s3://pkerp/public/hg-server/data/hg19 /tmp --exclude '*' --include '*multires.cool'
 
-```
-for file in $(aws s3 ls s3://pkerp/public/hg-server/data/ \
+for file in $(aws s3 ls s3://pkerp/public/hg-server/data/hg19 \
    | grep multires.cool \
    | awk '{print $4}' \
    | xargs echo); do
