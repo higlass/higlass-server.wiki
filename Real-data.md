@@ -7,12 +7,10 @@ aws s3 sync s3://pkerp/public/hg-server/data/hg19 \
     --exclude '*' \
     --include '*multires.cool'
 
-for file in $(ls /data/tmp \
-   | grep multires.cool \
-   | awk '{print $4}' \
-   | xargs echo); do
+for file in $(ls /data/tmp/hg19/*.multires.cool);
+   do
 
-   curl -F "datafile=@/data/tmp/${file}" \
+   curl -F "datafile=@${file}" \
     -F "filetype=cooler" \
     -F "datatype=matrix" \
     -F "coordSystem=hg19" \
