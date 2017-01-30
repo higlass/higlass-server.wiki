@@ -18,6 +18,8 @@ for file in $(aws s3 ls s3://pkerp/public/hg-server/data/ \
 done;
 ```
 
+** Gene annotations **
+
 ```
 ASSEMBLY=hg19
 curl -X "DELETE" localhost:80/tilesets/dd/
