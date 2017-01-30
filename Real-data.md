@@ -10,7 +10,7 @@ for file in $(aws s3 ls s3://pkerp/public/hg-server/data/ \
    wget -N -P /tmp/ \
        https://s3.amazonaws.com/pkerp/public/hg-server/data/${file};
 
-   curl -F "datafile=@/tmp/${file}"
+   curl -F "datafile=@/tmp/${file}" \
     -F "filetype=cooler" \
     -F "datatype=matrix" \
     -F "coordSystem=hg19" \
