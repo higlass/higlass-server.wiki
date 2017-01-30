@@ -2,7 +2,7 @@
 
 **Many**
 ```
-aws s3 sync s3://pkerp/public/hg-server/data ~/hg19 --exclude '*' --include '*multires.cool'
+aws s3 sync s3://pkerp/public/hg-server/data/hg19 ~/hg19 --exclude '*' --include '*multires.cool'
 ```
 
 ```
