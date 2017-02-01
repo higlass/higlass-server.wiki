@@ -1,6 +1,7 @@
 ```
 port=8000
 
+echo "hi" > /tmp/tiny.txt
 curl -F "datafile=@/tmp/tiny.txt"      \
    -F "filetype=test"      \
    -F "datatype=nothing"     \
