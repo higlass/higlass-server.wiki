@@ -1,6 +1,14 @@
 ```
 port=8000
 
+curl -F "datafile=@/tmp/tiny.txt"      \
+   -F "filetype=test"      \
+   -F "datatype=nothing"     \
+   -F "uid=test"     \
+   -F "name=Test"     \
+   -F "coordSystem=test"   \
+   localhost:8000/api/v1/tilesets/
+
 FILE=Dixon2012-J1-NcoI-R1-filtered.100kb.multires.cool
 wget -N -P data/ https://s3.amazonaws.com/pkerp/public/${FILE}
 
