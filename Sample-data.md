@@ -23,7 +23,8 @@ FILE=dixon2012-h1hesc-hindiii-allreps-filtered.1000kb.multires.cool
 wget -N -P data/ https://s3.amazonaws.com/pkerp/public/${FILE}
 curl -X "DELETE" localhost:${port}/api/v1/tilesets/aa/
 
-curl -F "datafile=@data/${FILE}" \
+curl -u user:password \
+    -F "datafile=@data/${FILE}" \
     -F "filetype=cooler" \
     -F "datatype=matrix" \
     -F "uid=aa"  \
