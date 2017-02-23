@@ -11,12 +11,6 @@ curl -u user:password \
    -F "coordSystem=test"   \
    localhost:8000/api/v1/tilesets/
 
-FILE=Dixon2012-J1-NcoI-R1-filtered.100kb.multires.cool
-wget -N -P data/ https://s3.amazonaws.com/pkerp/public/${FILE}
-
-FILE=cnv_short.hibed
-wget -N -P data/ https://s3.amazonaws.com/pkerp/public/${FILE}
-
 port=8000
 
 FILE=dixon2012-h1hesc-hindiii-allreps-filtered.1000kb.multires.cool
