@@ -37,7 +37,8 @@ FILE=wgEncodeCaltechRnaSeqHuvecR1x75dTh1014IlnaPlusSignalRep2.hitile
 wget -N -P data/ https://s3.amazonaws.com/pkerp/public/${FILE}
 curl -X "DELETE" localhost:${port}/api/v1/tilesets/bb/
 
-curl -F "datafile=@data/${FILE}" \
+curl -u user:password \
+    -F "datafile=@data/${FILE}" \
     -F "filetype=hitile" \
     -F "datatype=vector" \
     -F "uid=bb"  \
